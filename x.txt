@@ -1,0 +1,221 @@
+LS Barjas Kontrak
+JENIS PENGAJUAN
+SATUAN KERJA PERANGKAT DAERAH (SKPD)
+PENGINPUT
+
+KEGIATAN
+SUB KEGIATAN
+PEKERJAAN
+
+NOMOR SPM
+TANGGAL SPM
+NAMA PIHAK KETIGA (NAMA PERUSAHAAN)
+NO REKENING
+NAMA BANK
+NOMINAL
+KETERANGAN
+SUMBER DANA :
+	> APBD 
+	> DANA TRANSFER 
+		> DAK FISIK
+		> DAK NON FISIK
+		> DAU SG
+		> DBHCHT
+		> DID
+JANGKA KONTRAK 
+TANGGAL MULAI PEKERJAAN
+TANGGAL SELESAI PEKERJAAN
+NAMA PA/KPA
+
+---------------
+LS Barjas Non Kontrak
+JENIS PENGAJUAN
+SATUAN KERJA PERANGKAT DAERAH (SKPD)
+PENGINPUT
+
+KEGIATAN
+SUB KEGIATAN
+PEKERJAAN
+
+NO SPM
+TANGGAL SPM
+NAMA PIHAK KETIGA (NAMA PERUSAHAAN)
+NO REKENING
+NAMA BANK
+NOMINAL
+KETERANGAN
+SUMBER DANA :
+	> APBD
+	> DANA TRANSFER
+		> DAK FISIK
+		> DAK NON FISIK
+		> DAU SG
+		> DAU SG
+		> DBHCHT
+		> DID
+		> PAJAK ROKOK
+BUKTI BAYAR / DAFTAR PENERIMA
+
+-----------------
+UP / GU
+JENIS PENGAJUAN
+SATUAN KERJA PERANGKAT DAERAH (SKPD)
+PENGINPUT
+NAMA KEGIATAN
+NO SPM
+TANGGAL SPM
+BULAN > JAN - DES
+JENIS BELANJA = UP / GU
+NOMINAL
+KETERANGAN
+
+---------------
+TAMBAH UANG (TU)
+JENIS PENGAJUAN
+SATUAN KERJA PERANGKAT DAERAH (SKPD)
+PENGINPUT
+NAMA KEGIATAN
+NOMOR SPM
+TANGGAL SPM
+NAMA SUB KEGIATAN
+NOMINAL
+SUMBER DANA :
+	> APBD
+	> DANA TRANSFER
+		> DAK FISIK
+		> DAK NON FISIK
+		> DAU SG
+		> DAU SG
+		> DBHCHT
+		> DID
+		> PAJAK ROKOK
+KETERANGAN
+
+
+
+
+LS Barjas Kontrak
+JENIS PENGAJUAN
+SATUAN KERJA PERANGKAT DAERAH (SKPD)
+PENGINPUT
+NOMOR SPM
+NILAI KONTRAK
+NO REKENING
+PROGRAM
+KEGIATAN
+SUB KEGIATAN
+PEKERJAAN
+NOMOR SP / SPK
+LOKASI
+SUMBER DANA
+NAMA PERUSAHAAN
+JANGKA KONTRAK
+JANGKA WAKTU PEKERJAAN
+TANGGAL MULAI PEKERJAAN
+TANGGAL SELESAI PEKERJAAN
+NIP PEJABAT
+NAMA PEJABAT
+JABATAN PEJABAT
+
+LS Barjas Non Kontrak
+JENIS PENGAJUAN
+SATUAN KERJA PERANGKAT DAERAH (SKPD)
+PENGINPUT
+NOMOR SPM
+NILAI KONTRAK
+NO REKENING
+PROGRAM
+KEGIATAN
+SUB KEGIATAN
+PEKERJAAN
+SUMBER DANA
+NIP PEJABAT
+NAMA PEJABAT
+JABATAN PEJABAT
+
+LS Hibah dan Bansos 
+JENIS PENGAJUAN
+SATUAN KERJA PERANGKAT DAERAH (SKPD)
+PENGINPUT
+NOMOR SPM
+NAMA KEGIATAN
+NILAI KONTRAK
+
+Tambah Uang (TU)
+JENIS PENGAJUAN
+SATUAN KERJA PERANGKAT DAERAH (SKPD)
+PENGINPUT
+REFERENSI SIMONET
+NOMOR SPM
+NAMA KEGIATAN
+NILAI KEGIATAN
+
+Tunjangan Kinerja (TUKIN)
+JENIS PENGAJUAN
+SATUAN KERJA PERANGKAT DAERAH (SKPD)
+PENGINPUT
+NOMOR SPM
+NAMA KEGIATAN
+NILAI KONTRAK
+
+Pengajuan Gaji
+JENIS PENGAJUAN
+SATUAN KERJA PERANGKAT DAERAH (SKPD)
+PENGINPUT
+NOMOR SPM
+NAMA KEGIATAN
+NILAI KONTRAK
+
+UP / GU
+JENIS PENGAJUAN
+SATUAN KERJA PERANGKAT DAERAH (SKPD)
+PENGINPUT
+NOMOR SPM
+NAMA KEGIATAN 
+NILAI KONTRAK
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+------------------
+Kolom	Tipe	Keterangan
+id	bigIncrements	primary key
+jenis_pengajuan_id	foreignId	relasi ke jenis pengajuan
+skpd	string	satuan kerja perangkat daerah
+penginput	string	nama user/petugas input
+kegiatan	string	optional
+sub_kegiatan	string	optional
+pekerjaan	string	optional
+nomor_spm	string	nomor SPM
+tanggal_spm	date	tanggal SPM
+nama_pihak_ketiga	string	nama perusahaan
+no_rekening	string	rekening pihak ketiga
+nama_bank	string	nama bank
+nominal	decimal(18,2)	jumlah uang
+keterangan	text	opsional
+sumber_dana	string / enum	APBD / DAK / DBHCHT / dll
+jangka_kontrak	string / nullable	
+tanggal_mulai	date / nullable	
+tanggal_selesai	date / nullable	
+bukti_bayar	string / path file	
+nama_pa_kpa	string / nullable	
+bulan	string / nullable	
+jenis_belanja	enum('UP','GU') / nullable	
+created_by	foreignId (user_id)	
+created_at / updated_at	timestamps
+
+docker exec -it siadik-php id www-data > uid=82(www-data) gid=82(www-data)
+sudo chown -R 82:82 ./src/storage ./src/bootstrap/cache
+sudo chmod -R 775 ./src/storage ./src/bootstrap/cache
+docker compose restart php

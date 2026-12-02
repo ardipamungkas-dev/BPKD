@@ -1,0 +1,56 @@
+services:
+  php:
+    user: "1000:1000"
+    build:
+      context: .
+      dockerfile: ./docker/php/Dockerfile
+    image: siadik-php:latest
+    container_name: siadik-php
+    volumes:
+      - ./src/storage:/var/www/html/storage
+      - ./src/bootstrap/cache:/var/www/html/bootstrap/cache
+    restart: unless-stopped
+    environment:
+      # APP_ENV: production
+      # APP_DEBUG: false
+      APP_URL: https://siadik.sukabumikota.go.id
+      DB_CONNECTION: mysql
+      DB_HOST: 172.17.0.1
+      DB_PORT: 3306
+      DB_DATABASE: siadik
+      DB_USERNAME: siadik
+      DB_PASSWORD: S14d1k!@
+    networks:
+      - shared_net
+
+  nginx:
+    build:
+      context: .
+      dockerfile: ./docker/nginx/Dockerfile
+    image: siadik-nginx:latest
+    container_name: siadik-nginx
+    restart: unless-stopped
+    depends_on:
+      - php
+    networks:
+      - shared_net
+    labels:
+      - "traefik.enable=true"
+
+      # 🧭 Router utama
+      - "traefik.http.routers.siadik.rule=Host(`siadik.sukabumikota.go.id`)"
+      - "traefik.http.routers.siadik.entrypoints=websecure"
+
+      # 🔒 HTTPS via Let's Encrypt
+      - "traefik.http.routers.siadik.tls=true"
+      - "traefik.http.routers.siadik.tls.certresolver=myresolver"
+
+      # 🔀 Arahkan trafik ke port 80 (nginx internal)
+      - "traefik.http.services.siadik.loadbalancer.server.port=80"
+
+      # 🧩 Pastikan pakai network yang sama
+      - "traefik.docker.network=shared_net"
+
+networks:
+  shared_net:
+    external: true
