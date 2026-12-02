@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -23,20 +24,16 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        // ambil field login
-        $login = $credentials['email'];
+        $login = trim($credentials['email']);
 
-        // tentukan apakah input berupa email atau username
-        $fieldType = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+        $user = filter_var($login, FILTER_VALIDATE_EMAIL)
+            ? \App\Models\User::whereRaw('LOWER(email) = ?', [strtolower($login)])->first()
+            : \App\Models\User::whereRaw('LOWER(TRIM(username)) = ?', [strtolower($login)])->first();
 
-        // ubah credentials untuk Auth::attempt()
-        $attempt = [
-            $fieldType => $login,
-            'password' => $credentials['password'],
-        ];
-
-        if (Auth::attempt($attempt)) {
+        if ($user && Hash::check($credentials['password'], $user->password)) {
+            Auth::login($user);
             $request->session()->regenerate();
+
             return redirect()->intended('dashboard');
         }
 

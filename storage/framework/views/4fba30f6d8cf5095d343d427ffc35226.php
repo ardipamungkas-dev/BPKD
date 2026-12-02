@@ -101,7 +101,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="<?php echo e(route('import-data.tarikan-upload')); ?>" wire:current="menu-active" wire:navigate>
+                            <a href="<?php echo e(url('/import-data/tarikan-upload')); ?>" wire:current="menu-active" wire:navigate>
                                 Tarikan Data Hasil Upload
                             </a>
                         </li>

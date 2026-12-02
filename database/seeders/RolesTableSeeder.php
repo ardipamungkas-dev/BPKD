@@ -31,6 +31,10 @@ class RolesTableSeeder extends Seeder
                 'guard_name' => 'web',
             ],
             [
+                'name' => 'Verifikator2',
+                'guard_name' => 'web',
+            ],
+            [
                 'name' => 'Validator',
                 'guard_name' => 'web',
             ],

@@ -40,6 +40,7 @@ use App\Livewire\Verifikasi2\MainDetail as Verifikasi2MainDetail;
     use App\Livewire\ImportGaji\SkpdDetail as ImportGajiDetail;
     use App\Livewire\ImportGaji\SkpdList as ImportGajiIndex;
     use App\Livewire\ImportData\Rekap as ImportDataRekap;
+    use App\Livewire\ImportData\TarikanUpload;
     use App\Http\Controllers\RekapDataController;
     use App\Livewire\ImportTukin\SkpdDetail as ImportTukinDetail;
     use App\Livewire\ImportTukin\SkpdList as ImportTukinIndex;
@@ -72,6 +73,7 @@ use App\Livewire\Verifikasi2\MainDetail as Verifikasi2MainDetail;
             Route::get('/data-gaji/skpd/{uuid}', ImportGajiDetail::class)->name('gaji.skpd');
             Route::get('/data-tukin', ImportTukinIndex::class)->name('tukin.index');
             Route::get('/data-tukin/skpd/{uuid}', ImportTukinDetail::class)->name('tukin.skpd');
+            Route::get('/tarikan-upload', TarikanUpload::class)->name('import-data.tarikan-upload');
         });
 
         Route::get('/import-data/rekap', ImportDataRekap::class)

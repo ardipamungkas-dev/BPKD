@@ -101,7 +101,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('import-data.tarikan-upload') }}" wire:current="menu-active" wire:navigate>
+                            <a href="{{ url('/import-data/tarikan-upload') }}" wire:current="menu-active" wire:navigate>
                                 Tarikan Data Hasil Upload
                             </a>
                         </li>
